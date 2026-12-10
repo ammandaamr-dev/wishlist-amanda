@@ -1,0 +1,21 @@
+# Visita o banco de dados (Supabase) duas vezes por semana
+# para o plano grátis não pausar o projeto por falta de uso.
+name: Manter banco acordado
+
+on:
+  schedule:
+    - cron: "0 12 * * 1,4" # segunda e quinta, 9h de Brasília
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Visitar o Supabase
+        env:
+          URL: https://voqvgufnwpnymuonjrcc.supabase.co
+          KEY: sb_publishable_8wtU-gNjf5FuPzIVlzsP1g_pB7HBFWX
+        run: |
+          curl -fsS "$URL/rest/v1/settings?select=*&limit=1" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -o /dev/null
+          echo "Banco respondeu."
