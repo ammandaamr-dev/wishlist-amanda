@@ -1,6 +1,6 @@
 // Service worker: guarda a "casca" do app para abrir rápido e offline.
 // Dados do Supabase NUNCA são servidos daqui (reservas sempre consultam o servidor).
-const VERSION = 'mx3p9ijd';
+const VERSION = 'mxm8g38b';
 const SHELL = `shell-${VERSION}`;
 const scope = self.registration.scope;
 
