@@ -109,6 +109,15 @@ a { color: inherit; }
 /* ---------- home ---------- */
 .hero { padding: 18px 0 8px; }
 .hero .lead { margin: 22px 0 0; }
+.guide { margin-top: 30px; padding: 22px 22px 24px; border-radius: var(--r-lg); background: var(--pink); color: var(--wine-ink); }
+@media (min-width: 720px) { .guide { padding: 30px 34px 32px; } }
+.guide .eyebrow { color: var(--wine); }
+.guide-title { margin-top: 14px; font-size: clamp(24px, 4.4vw, 34px); color: var(--wine); text-wrap: balance; max-width: 22em; }
+.guide-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; }
+@media (min-width: 860px) { .guide-list { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; } }
+.guide-list li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--r-md); background: var(--paper); font-size: 16px; line-height: 1.45; text-wrap: pretty; }
+.guide-list b { color: var(--wine); font-weight: 700; }
+.guide-dot { flex: none; color: var(--orange); font-weight: 700; line-height: 1.45; }
 .sig { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: var(--orange); }
 
 .ranges { display: grid; gap: 14px; margin-top: 34px; }

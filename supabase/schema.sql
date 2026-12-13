@@ -32,6 +32,9 @@ create table if not exists public.settings (
   used_text text not null default 'Se encontrar em bom estado no Facebook Marketplace ou com alguém que esteja vendendo, também vou adorar receber.',
   updated_at timestamptz not null default now()
 );
+alter table public.settings
+  add column if not exists tips_title text not null default 'Um guia para você, família, que quer me presentear e não sabe como',
+  add column if not exists tips_text text not null default E'Livros: amo histórias com final feliz, de preferência romances. E, por favor, nada de me contar o final!\nPerfumes: os docinhos são os meus favoritos.\nChocolate: só o branco. Esse é o meu fraco.';
 insert into public.settings (id) values (1) on conflict do nothing;
 alter table public.settings enable row level security;
 
